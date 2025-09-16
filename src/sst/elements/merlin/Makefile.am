@@ -19,6 +19,8 @@ libmerlin_la_SOURCES = \
 	background_traffic/background_traffic.cc \
 	offeredload/offered_load.h \
 	offeredload/offered_load.cc \
+	offeredload/clocked_offered_load.h \
+	offeredload/clocked_offered_load.cc \
 	target_generator/target_generator.h \
 	target_generator/target_generator.cc \
 	target_generator/bit_complement.h \

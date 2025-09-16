@@ -1090,7 +1090,7 @@ class OfferedLoadEndPoint(EndPoint):
         EndPoint.__init__(self)
         #self.enableAllStats = False;
         #self.statInterval = "0"
-        self.epKeys.extend(["offered_load", "num_peers", "link_bw", "message_size", "buffer_size", "pattern"])
+        self.epKeys.extend(["offered_load", "num_peers", "link_bw", "message_size", "buffer_size", "pattern","collect_time"])
         self.epOptKeys.extend(["linkcontrol"])
 
     def getName(self):
@@ -1114,6 +1114,33 @@ class OfferedLoadEndPoint(EndPoint):
         self.statInterval = interval;
 
 
+class ClockedOfferedLoadEndPoint(EndPoint):
+    def __init__(self):
+        EndPoint.__init__(self)
+        #self.enableAllStats = False;
+        #self.statInterval = "0"
+        self.epKeys.extend(["offered_load", "num_peers", "link_bw", "message_size", "buffer_size", "pattern", "clock_rate","collect_time"])
+        self.epOptKeys.extend(["linkcontrol"])
+
+    def getName(self):
+        return "Clocked Offered Load End Point"
+
+    def prepParams(self):
+        pass
+
+    def build(self, nID, extraKeys):
+        nic = sst.Component("clocked_offered_load_%d"%nID, "merlin.clocked_offered_load")
+        nic.addParams(_params.subset(self.epKeys, self.epOptKeys))
+        nic.addParams(_params.subset(extraKeys))
+        nic.addParam("id", nID)
+        if self.enableAllStats:
+            nic.enableAllStatistics({"type":"sst.AccumulatorStatistic", "rate":self.statInterval})
+        return (nic, "rtr", _params["link_lat"])
+        #print("Created Endpoint with id: %d, and params: %s %s\n"%(nID, _params.subset(self.nicKeys), _params.subset(extraKeys)))
+
+    def enableAllStatistics(self,interval):
+        self.enableAllStats = True;
+        self.statInterval = interval;
 
 class ShiftEndPoint(EndPoint):
     def __init__(self):
