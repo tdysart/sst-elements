@@ -93,6 +93,7 @@ private:
     int req_vns;
 
     int id;
+    //int trace_id{0};
 
     // One buffer for each virtual network.  At the NIC level, we just
     // provide a virtual channel abstraction.

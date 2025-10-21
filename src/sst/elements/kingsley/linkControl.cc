@@ -330,6 +330,8 @@ void LinkControl::finish(void)
 // otherwise.
 bool LinkControl::send(SimpleNetwork::Request* req, int vn) {
     if ( vn >= req_vns ) return false;
+    //req->setTraceType( SimpleNetwork::Request::FULL );
+    //req->setTraceID( (id*1000000) + (trace_id++) );
     req->vn = vn;
     NocPacket* ev = new NocPacket(req);
     int flits = (ev->request->size_in_bits + (flit_size - 1)) / flit_size;

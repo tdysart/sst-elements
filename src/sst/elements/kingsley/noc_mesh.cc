@@ -93,6 +93,7 @@ noc_mesh::noc_mesh(ComponentId_t cid, Params& params) :
     route_y_first = params.find<bool>("route_y_first",false);
 
     // Register the clock
+    //output.output(CALL_INFO, "Kingsley::noc_mesh clock_freq=%s\n", clock_freq.toString().c_str() );
     my_clock_handler = new Clock::Handler2<noc_mesh,&noc_mesh::clock_handler>(this);
     clock_tc = registerClock( clock_freq, my_clock_handler);
     clock_is_off = false;
